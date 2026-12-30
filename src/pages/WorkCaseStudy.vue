@@ -251,6 +251,32 @@ onMounted(() => {
         </div>
       </section>
 
+      <section v-if="caseStudy.features?.length" class="mt-12">
+        <h2 class="m-0 text-sm font-semibold tracking-wide text-black uppercase">
+          More features
+        </h2>
+        <ul class="m-0 mt-6 grid list-none gap-x-10 gap-y-8 border-t border-black/15 p-0 pt-6 md:grid-cols-2">
+          <motion.li
+            v-for="feature in caseStudy.features"
+            :key="feature.id"
+            :initial="inViewInitial"
+            :while-in-view="inViewAnimate"
+            :in-view-options="inViewOptions"
+            :transition="inViewTransition"
+          >
+            <img
+              v-if="feature.image"
+              :src="feature.image"
+              :alt="`${caseStudy.title}: ${feature.title}`"
+              class="mb-4 block w-full rounded-2xl border border-black/15 object-cover"
+              loading="lazy"
+            />
+            <h3 class="m-0 text-base font-medium text-black">{{ feature.title }}</h3>
+            <p class="m-0 mt-2 text-base leading-relaxed text-black/60">{{ feature.description }}</p>
+          </motion.li>
+        </ul>
+      </section>
+
       <motion.section
         class="mt-12 rounded-2xl bg-[#f4f4f1] px-5 py-8 sm:px-8"
         :initial="inViewInitial"

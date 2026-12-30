@@ -24,6 +24,7 @@ import tcnCover from '@/assets/cover/tcn.png'
 import tcnCentres from '@/assets/work/tcn/centres.png'
 import tcnSermons from '@/assets/work/tcn/sermons.png'
 import tcnWelcome from '@/assets/work/tcn/welcome.png'
+import autoUpdates from '@/data/work.auto.json'
 
 export interface WorkTag {
   label: string
@@ -63,6 +64,20 @@ export interface WorkCaseStudy {
   outcome: string
   liveUrl?: string
   gallery: WorkCaseStudyGalleryItem[]
+  /** Added by tools/portfolio-sync when a product gains something not described above. */
+  features?: WorkFeature[]
+}
+
+export interface WorkFeature {
+  id: string
+  title: string
+  description: string
+  image?: string
+}
+
+interface WorkAutoUpdate {
+  features?: WorkFeature[]
+  captions?: Record<string, { alt: string; caption: string }>
 }
 
 export const workSectionIntro = {
@@ -428,8 +443,32 @@ export const workCaseStudies: Record<string, WorkCaseStudy> = {
   },
 }
 
+const autoProjects = autoUpdates.projects as Record<string, WorkAutoUpdate>
+
+/** Bundled URL of every picture the sync can touch, keyed by its path in the repository. */
+const workImages = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>('/src/assets/work/**/*.{png,jpg}', { eager: true, import: 'default' }),
+  ).map(([path, url]) => [path.slice(1), url]),
+)
+
+/** The case study as written above, with anything portfolio-sync has added since. */
 export function getWorkCaseStudy(id: string): WorkCaseStudy | undefined {
-  return workCaseStudies[id]
+  const study = workCaseStudies[id]
+  const auto = autoProjects[id]
+  if (!study || !auto) return study
+
+  const captions = new Map(
+    Object.entries(auto.captions ?? {}).map(([path, text]) => [workImages[path], text]),
+  )
+  return {
+    ...study,
+    gallery: study.gallery.map((item) => ({ ...item, ...captions.get(item.image) })),
+    features: auto.features?.map((feature) => ({
+      ...feature,
+      image: feature.image && workImages[feature.image],
+    })),
+  }
 }
 
 export function isInternalWorkPath(url?: string): boolean {

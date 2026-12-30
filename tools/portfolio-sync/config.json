@@ -1,0 +1,44 @@
+{
+  "model": "claude-opus-5-6",
+  "maxFeaturesPerPush": 3,
+  "maxFeaturesPerProject": 8,
+  "projects": [
+    {
+      "id": "calaya-engineering",
+      "repo": "Izu-kun23/calaya-web",
+      "branch": "main",
+      "site": "https://www.calayaengineering.com",
+      "newPageShots": true,
+      "shots": [
+        { "file": "src/assets/work/calaya/services.png", "path": "/", "anchor": "Specialist capability across the asset lifecycle." },
+        { "file": "src/assets/work/calaya/services-menu.png", "path": "/", "click": "Services" },
+        { "file": "src/assets/work/calaya/strengths.png", "path": "/", "anchor": "Chosen by teams responsible for critical assets." }
+      ],
+      "cover": {
+        "file": "src/assets/cover/calaya_portfolio.png",
+        "mockup": "tools/portfolio-sync/mockups/calaya.png",
+        "screens": [
+          { "path": "/", "width": 1440, "height": 900, "radius": 8, "corners": [[99, 115], [946, 80], [988, 571], [132, 646]] },
+          { "path": "/", "width": 390, "height": 900, "radius": 30, "mobile": true, "corners": [[1086, 256], [1284, 249], [1317, 711], [1118, 718]] }
+        ]
+      }
+    },
+    {
+      "id": "fathom-stock-monitor",
+      "repo": "Izu-kun23/stock-monitor",
+      "branch": "main",
+      "site": "https://stock-monitor-smoky.vercel.app",
+      "newPageShots": false,
+      "shots": [
+        { "file": "src/assets/work/fathom-stock-monitor/overview.png", "path": "/dashboard", "waitFor": "Discover more" }
+      ]
+    },
+    {
+      "id": "database-monitor",
+      "repo": "Izu-kun23/aiven-organisation-monitor",
+      "branch": "main",
+      "newPageShots": false,
+      "shots": []
+    }
+  ]
+}
