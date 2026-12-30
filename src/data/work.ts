@@ -64,7 +64,7 @@ export interface WorkCaseStudy {
   outcome: string
   liveUrl?: string
   gallery: WorkCaseStudyGalleryItem[]
-  /** Added by tools/portfolio-sync when a product gains something not described above. */
+  /** Added by the portfolio-sync repository when a product gains something not described above. */
   features?: WorkFeature[]
 }
 
